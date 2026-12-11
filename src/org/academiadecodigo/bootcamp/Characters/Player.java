@@ -1,6 +1,7 @@
 package org.academiadecodigo.bootcamp.Characters;
 
 
+import org.academiadecodigo.bootcamp.GameEngine.Difficulty;
 import org.academiadecodigo.bootcamp.GameEngine.Game;
 import org.academiadecodigo.bootcamp.Projectiles.Projectile;
 import org.academiadecodigo.bootcamp.GameEngine.factories.ProjectileFactory;
@@ -25,6 +26,7 @@ public class Player extends Character {
 
     private double[] position;
     private boolean tookDamage;
+    private int invulnerableCycles;
 
     public Player(String name, double xPos, double yPos) {
         super(CharactersType.PLAYER.getHealth(), CharactersType.PLAYER.getSpeed(), CharactersType.PLAYER);
@@ -102,6 +104,10 @@ public class Player extends Character {
 
         tookDamage = false;
 
+        if (invulnerableCycles > 0) {
+            invulnerableCycles--;
+        }
+
         avatar.rotate(getRotationFromMousePos(orientation, avatar, Math.PI / 2));
 
         double[] vector = {0, 0};   //horizontal,vertical
@@ -176,7 +182,8 @@ public class Player extends Character {
 
     @Override
     public void getHit(int dmg) {
-        if (dmg != 0 && !isDead()) {
+        if (dmg != 0 && !isDead() && invulnerableCycles == 0) {
+            invulnerableCycles = Difficulty.INVULNERABLE_CYCLES;
             PlayerVoiceType.values()[(int) (Math.random() * 3) + 4].playSound();
             tookDamage = true;
             super.getHit(dmg);

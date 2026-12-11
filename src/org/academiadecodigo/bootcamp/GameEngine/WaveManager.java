@@ -15,7 +15,7 @@ public class WaveManager {
     private long waveStart;
     private long elapsedTime;
     private LinkedList<Enemy> npcList;
-    private final int MAX_PER_WAVE = 40;
+    private final int MAX_PER_WAVE = Difficulty.MAX_ACTIVE_ENEMIES;
     private final int ENEMIES_BEFORE_NEXT = 10;
     private int waveCount;
     private int liveEnemies;

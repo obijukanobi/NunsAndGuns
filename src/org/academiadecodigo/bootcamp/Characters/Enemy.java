@@ -1,5 +1,6 @@
 package org.academiadecodigo.bootcamp.Characters;
 
+import org.academiadecodigo.bootcamp.GameEngine.Difficulty;
 import org.academiadecodigo.bootcamp.GameEngine.Game;
 import org.academiadecodigo.bootcamp.Interfaces.*;
 import org.academiadecodigo.bootcamp.Interfaces.Drawable;
@@ -34,7 +35,7 @@ public class Enemy extends Character {
 
         super.setAvatar(enemy);
 
-        damage=type.getDamage();
+        damage=type.getDamage() * Difficulty.ENEMY_DAMAGE;
 
         hitCounter=(int)(Math.random()*type.getHitRate());
         directionCounter=(int)(Math.random()*type.getDirectionRate());
@@ -91,8 +92,8 @@ public class Enemy extends Character {
             }
 
             enemy.rotate(getRotationFromVector(currentDirection, enemy, Math.PI / 2));
-            enemy.translate(currentDirection[0] * super.getSpeed()/Game.BULLETTIME,
-                    currentDirection[1] * super.getSpeed()/Game.BULLETTIME);
+            double speed = super.getSpeed() * Difficulty.ENEMY_SPEED / Game.BULLETTIME;
+            enemy.translate(currentDirection[0] * speed, currentDirection[1] * speed);
 
             updatePosition();
         }
