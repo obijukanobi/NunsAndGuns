@@ -1,13 +1,12 @@
 package org.academiadecodigo.bootcamp.Sound;
 
 
-import java.applet.AudioClip;
 import java.io.*;
 import java.net.URL;
 
 import javax.sound.sampled.*;
 
-public class Sound implements AudioClip {
+public class Sound {
 
 
     Clip clip;
@@ -16,7 +15,6 @@ public class Sound implements AudioClip {
 
 
         URL soundURL = Sound.class.getResource("/" + filePath);
-        AudioInputStream inputStream;
 
         try {
             if (soundURL == null) {
@@ -24,36 +22,44 @@ public class Sound implements AudioClip {
                 soundURL = file.toURI().toURL();
             }
 
-            inputStream = AudioSystem.getAudioInputStream(soundURL);
+            // BufferedInputStream permite ao Java detetar o formato do ficheiro
+            // também quando o som vem de dentro do .jar.
+            AudioInputStream inputStream = AudioSystem.getAudioInputStream(
+                    new BufferedInputStream(soundURL.openStream()));
 
             clip = AudioSystem.getClip();
             clip.open(inputStream);
 
 
-        } catch (UnsupportedAudioFileException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (LineUnavailableException e) {
-            e.printStackTrace();
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException
+                 | IllegalArgumentException e) {
+            // Sem placa de som (ou ficheiro inválido) o jogo continua, só sem este som.
+            System.err.println("Som indisponível: " + filePath + " (" + e.getMessage() + ")");
+            clip = null;
         }
     }
 
-    @Override
     public void play() {
+        if (clip == null) {
+            return;
+        }
         clip.stop();
         clip.flush();
         clip.setFramePosition(0);
         clip.start();
     }
 
-    @Override
     public void loop() {
+        if (clip == null) {
+            return;
+        }
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
-    @Override
     public void stop() {
+        if (clip == null) {
+            return;
+        }
         clip.stop();
     }
 }

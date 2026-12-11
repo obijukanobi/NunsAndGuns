@@ -1,0 +1,44 @@
+plugins {
+    id 'application'
+}
+
+group = 'org.academiadecodigo.bootcamp'
+version = '2027.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+            // Os "Tests" são pequenos programas de teste manual de 2018, não testes JUnit.
+            exclude 'org/academiadecodigo/bootcamp/Tests/**'
+        }
+        resources {
+            // As imagens e sons são carregados com caminhos "resources/...",
+            // por isso a pasta entra no .jar com esse nome.
+            srcDirs = ['.']
+            include 'resources/**'
+            exclude '**/.DS_Store'
+        }
+    }
+}
+
+application {
+    mainClass = 'org.academiadecodigo.bootcamp.NunsnGuns'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveFileName = 'NunsAndGuns.jar'
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+}
